@@ -20,3 +20,30 @@ CREATE TABLE BobsBurgers.CUSTOMER (
     last_name VARCHAR(50) NOT NULL
 );
 GO
+--Create the Customer Reservation
+CREATE TABLE BobsBurgers.RESERVATIONS (
+    reservation_id INT IDENTITY(1,1) PRIMARY KEY,
+    customer_id INT NOT NULL,
+    reservation_time TIME NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20),
+    allergies VARCHAR(255),
+    number_of_people INT NOT NULL
+        CHECK (number_of_people > 0),
+    reservation_date DATE NOT NULL,
+
+    FOREIGN KEY (customer_id)
+        REFERENCES BobsBurgers.CUSTOMER(customer_id)
+);
+GO
+
+--Create the Customer Menu
+CREATE TABLE BobsBurgers.MENU (
+    menu_id INT IDENTITY(1,1) PRIMARY KEY,
+    dishName VARCHAR(50) NOT NULL,
+    description VARCHAR(255) NOT NULL,
+    price DECIMAL(10,2) NOT NULL
+        CHECK (price >= 0),
+    allergenInfo VARCHAR(255)
+);
+GO
