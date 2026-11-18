@@ -67,7 +67,55 @@ CREATE TABLE restaurant.ORDERS (
         REFERENCES restaurant.EMPLOYEE(employee_id)
 );
 GO
+-- Create the Order Items table and link each item to its order and menu entry
+CREATE TABLE restaurant.ORDER_ITEMS (
+    order_item_id INT IDENTITY(1,1) PRIMARY KEY,
+    order_id INT NOT NULL,
+    menu_id INT NOT NULL,
+    quantity INT NOT NULL CHECK (quantity > 0),
+    unit_price DECIMAL(10,2) NOT NULL CHECK (unit_price >= 0),
 
+    FOREIGN KEY (order_id) REFERENCES restaurant.ORDERS(order_id),
+    FOREIGN KEY (menu_id) REFERENCES restaurant.MENU(menu_id)
+);
+GO
+
+-- Create the Payment table 
+CREATE TABLE restaurant.PAYMENT (
+    transaction_id INT IDENTITY(1,1) PRIMARY KEY,
+    order_id INT NOT NULL,
+    payment_method VARCHAR(30) NOT NULL,
+    amount DECIMAL(10,2) NOT NULL CHECK (amount >= 0),
+    tip DECIMAL(10,2) NOT NULL DEFAULT (0) CHECK (tip >= 0),
+    number_of_checks INT NOT NULL DEFAULT (1)
+        CHECK (number_of_checks > 0),
+
+    FOREIGN KEY (order_id) REFERENCES restaurant.ORDERS(order_id)
+);
+GO
+
+-- Create the Ticket Times tables
+CREATE TABLE restaurant.TICKET_TIMES (
+    ticket_id INT IDENTITY(1,1) PRIMARY KEY,
+    order_id INT NOT NULL,
+    customer_dining_minutes INT CHECK (customer_dining_minutes >= 0),
+    recook_minutes INT CHECK (recook_minutes >= 0),
+    food_prep_minutes INT CHECK (food_prep_minutes >= 0),
+
+    FOREIGN KEY (order_id) REFERENCES restaurant.ORDERS(order_id)
+);
+GO
+
+-- Create the Inventory table 
+CREATE TABLE restaurant.INVENTORY (
+    inventory_item_id INT IDENTITY(1,1) PRIMARY KEY,
+    ingredient_name VARCHAR(100) NOT NULL,
+    quantity_on_hand DECIMAL(12,3) NOT NULL DEFAULT (0)
+        CHECK (quantity_on_hand >= 0),
+    unit VARCHAR(20) NOT NULL,
+    reorder_level DECIMAL(12,3) NOT NULL CHECK (reorder_level >= 0)
+);
+GO
 -- SAMPLE EMPLOYEES--
 INSERT INTO restaurant.EMPLOYEE
     (employee_name, phone_number, job_class)
