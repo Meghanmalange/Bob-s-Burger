@@ -1,27 +1,33 @@
 CREATE DATABASE BobsBurgers;
+GO
 USE BobsBurgers;
+GO
+
+-- CREATE resturaunt schema--
+CREATE SCHEMA restaurant;
+GO
 
 --TABLES--
 
 --EMPLOYEE--
-CREATE TABLE BobsBurgers.EMPLOYEE (
+CREATE TABLE restaurant.EMPLOYEE (
     employee_id INT IDENTITY(1,1) PRIMARY KEY,
     employee_name VARCHAR(100) NOT NULL,
     phone_number VARCHAR(15),
     job_class VARCHAR(20) NOT NULL
         CHECK (job_class IN ('Owner', 'Manager', 'FOH', 'BOH'))
 );
-(
+GO
 
 -- Create the Customer table
-CREATE TABLE BobsBurgers.CUSTOMER (
+CREATE TABLE restaurant.CUSTOMER (
     customer_id INT IDENTITY(1,1) PRIMARY KEY,
     first_name VARCHAR(50) NOT NULL,
     last_name VARCHAR(50) NOT NULL
 );
 GO
 --Create the Reservation table
-CREATE TABLE BobsBurgers.RESERVATIONS (
+CREATE TABLE restaurant.RESERVATIONS (
     reservation_id INT IDENTITY(1,1) PRIMARY KEY,
     customer_id INT NOT NULL,
     reservation_time TIME NOT NULL,
@@ -33,12 +39,12 @@ CREATE TABLE BobsBurgers.RESERVATIONS (
     reservation_date DATE NOT NULL,
 
     FOREIGN KEY (customer_id)
-        REFERENCES BobsBurgers.CUSTOMER(customer_id)
+        REFERENCES restaurant.CUSTOMER(customer_id)
 );
 GO
 
 --Create the Menu table
-CREATE TABLE BobsBurgers.MENU (
+CREATE TABLE restaurant.MENU (
     menu_id INT IDENTITY(1,1) PRIMARY KEY,
     dishName VARCHAR(50) NOT NULL,
     description VARCHAR(255) NOT NULL,
@@ -49,15 +55,75 @@ CREATE TABLE BobsBurgers.MENU (
 GO
 
 --Create the orders table
-CREATE TABLE BobsBurgers.ORDERS (
+CREATE TABLE restaurant.ORDERS (
     order_id INT IDENTITY(1,1) PRIMARY KEY,
     customer_id INT NOT NULL,
     employee_id INT NOT NULL,
 
     FOREIGN KEY (customer_id)
-        REFERENCES BobsBurgers.CUSTOMER(customer_id),
+        REFERENCES restaurant.CUSTOMER(customer_id),
 
     FOREIGN KEY (employee_id)
-        REFERENCES BobsBurgers.EMPLOYEE(employee_id)
+        REFERENCES restaurant.EMPLOYEE(employee_id)
 );
 GO
+
+-- SAMPLE EMPLOYEES--
+INSERT INTO restaurant.EMPLOYEE
+    (employee_name, phone_number, job_class)
+VALUES
+    ('Bob Belcher','404-510-2043','BOH'),
+    ('Linda Belcher', '404-262-2975','Owner'),
+    ('Tina Belcher', '770-367-2094', 'FOH'),
+    ('Gene Belcher', '770-756-1186','FOH'),
+    ('Louise Belcher', '770-118-2278', 'FOH');
+
+--SAMPLE CUSTOMERS--
+INSERT INTO restaurant.CUSTOMER
+    (first_name, last_name)
+VALUES
+    ('Teddy', 'Francisco'),
+    ('Mort', 'Mortimer'),
+    ('Jimmy', 'Pesto'),
+    ('Regular', 'Customer'),
+    ('Gayle', 'Genarro');
+
+ --SAMPLE RESERVATIONS--
+INSERT INTO restaurant.RESERVATIONS
+    (customer_id, reservation_time, name,
+     phone, allergies, number_of_people, reservation_date)
+VALUES
+    (1, '18:00', 'Teddy Francisco',
+     '404-555-0101', 'None', 2, '2026-11-20'),
+
+    (2, '19:00', 'Mort Mortimer',
+     '404-555-0102', 'Peanuts', 4, '2026-11-21'),
+
+    (3, '18:30', 'Jimmy Pesto',
+     '404-555-0103', 'None', 3, '2026-11-22'),
+
+    (4, '20:00', 'Regular Customer',
+     '770-555-0104', 'Shellfish', 2, '2026-11-23'),
+
+    (5, '17:30', 'Gayle Genarro',
+     '404-555-0105', 'Dairy', 3, '2026-11-24');
+
+ --SAMPLE MENU ITEMS--
+INSERT INTO restaurant.MENU
+    (dishName, description, price, allergenInfo)
+VALUES
+    ('Cheeseburger', 'Beef patty with cheese, lettuce, and tomato', 8.99, 'Dairy, Gluten'),
+    ('Burger of the Day', 'Special burger with rotating toppings', 10.99, 'Gluten'),
+    ('French Fries', 'Crispy golden fries', 3.99, 'None'),
+    ('Bacon Burger', 'Beef patty with bacon and cheese', 11.99, 'Dairy, Gluten'),
+    ('Veggie Burger', 'Plant-based patty with fresh vegetables', 9.99, 'Gluten');
+
+--SAMPLE ORDERS--
+INSERT INTO restaurant.ORDERS
+    (customer_id, employee_id)
+VALUES
+    (1, 3), -- Teddy served by Tina
+    (2, 4), -- Mort served by Gene
+    (3, 5), -- Jimmy served by Louise
+    (4, 3), -- Regular Customer served by Tina
+    (5, 2); -- Gayle served by Linda
