@@ -177,30 +177,34 @@ VALUES
     (5, 2); -- Gayle served by Linda
 
 -- #18 Add sample rows to restaurant.ORDER_ITEMS
-INSERT INTO restaurant.ORDER_ITEMS (order_id, menu_id, quantity, unit_price)
+INSERT INTO restaurant.ORDER_ITEMS
+    (order_id, menu_id, quantity, unit_price)
 VALUES
-    (1, 1, 1, 8.99),
-    (2, 2, 2, 10.99),
-    (3, 3, 1, 3.99);
+    (1, 1, 2, 8.99),
+    (2, 3, 1, 3.99),
+    (3, 4, 1, 11.99);
 
 -- #19 Add sample rows to restaurant.PAYMENT
-INSERT INTO restaurant.PAYMENT (order_id, payment_method, amount, tip, number_of_checks)
+INSERT INTO restaurant.PAYMENT
+    (order_id, payment_method, amount, tip, number_of_checks)
 VALUES
-    (1, 'Card', 8.99, 2.00, 1),
-    (2, 'Cash', 21.98, 4.00, 2),
-    (3, 'Card', 3.99, 1.00, 1);
+    (1, 'Card', 17.98, 3.00, 1),
+    (2, 'Cash', 3.99, 1.00, 1),
+    (3, 'Card', 11.99, 2.00, 1);
 
 -- #20 Add sample rows to restaurant.TICKET_TIMES
 INSERT INTO restaurant.TICKET_TIMES
     (order_id, customer_dining_minutes, recook_minutes, food_prep_minutes)
 VALUES
     (1, 35, 0, 12),
-    (2, 45, 5, 15),
-    (3, 25, 0, 8);
+    (2, 20, 0, 6),
+    (3, 40, 5, 15);
 
 -- #21 Add sample rows to restaurant.INVENTORY
-INSERT INTO restaurant.INVENTORY (ingredient_name, quantity_on_hand, unit, reorder_level)
+INSERT INTO restaurant.INVENTORY
+    (ingredient_name, quantity_on_hand, unit, reorder_level)
 VALUES
-    ('Ground beef', 24.000, 'pounds', 8.000),
-    ('Burger buns', 36.000, 'pieces', 12.000),
-    ('Frying oil', 5.000, 'gallons', 2.000);
+    ('Burger patties', 40, 'each', 10),
+    ('Burger buns', 48, 'each', 12),
+    ('Potatoes', 25.500, 'lb', 8.000);
+GO

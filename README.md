@@ -1,3 +1,3 @@
 # Bob's Burger
-## Meghan, Ethan, Enock
+## Meghan, Ethan, Enock, Abiniam
 Database Systems Project
