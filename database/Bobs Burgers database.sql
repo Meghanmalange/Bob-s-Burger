@@ -175,3 +175,36 @@ VALUES
     (3, 5), -- Jimmy served by Louise
     (4, 3), -- Regular Customer served by Tina
     (5, 2); -- Gayle served by Linda
+
+-- Sample order items
+INSERT INTO restaurant.ORDER_ITEMS
+    (order_id, menu_id, quantity, unit_price)
+VALUES
+    (1, 1, 2, 8.99),
+    (2, 3, 1, 3.99),
+    (3, 4, 1, 11.99);
+
+-- Sample payments
+INSERT INTO restaurant.PAYMENT
+    (order_id, payment_method, amount, tip, number_of_checks)
+VALUES
+    (1, 'Card', 17.98, 3.00, 1),
+    (2, 'Cash', 3.99, 1.00, 1),
+    (3, 'Card', 11.99, 2.00, 1);
+
+-- Sample ticket times
+INSERT INTO restaurant.TICKET_TIMES
+    (order_id, customer_dining_minutes, recook_minutes, food_prep_minutes)
+VALUES
+    (1, 35, 0, 12),
+    (2, 20, 0, 6),
+    (3, 40, 5, 15);
+
+-- Sample inventory
+INSERT INTO restaurant.INVENTORY
+    (ingredient_name, quantity_on_hand, unit, reorder_level)
+VALUES
+    ('Burger patties', 40, 'each', 10),
+    ('Burger buns', 48, 'each', 12),
+    ('Potatoes', 25.500, 'lb', 8.000);
+GO
