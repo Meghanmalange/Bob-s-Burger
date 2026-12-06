@@ -1,14 +1,14 @@
 USE master;
-GO
+
 
 -- #1 Create BobsBurgers if it does not already exist.
 IF DB_ID(N'BobsBurgers') IS NULL
     CREATE DATABASE BobsBurgers;
-GO
+
 
 -- #2 Select the project database.
 USE BobsBurgers;
-GO
+
 
 -- Keep setup out of other databases if USE failed in the previous batch.
 IF DB_NAME() <> N'BobsBurgers'
@@ -173,7 +173,7 @@ BEGIN TRY
     VALUES
         ('Cheeseburger', 'Beef patty with cheese, lettuce, and tomato', 8.99, 'Dairy, Gluten'),
         ('Burger of the Day', 'Special burger with rotating toppings', 10.99, 'Gluten'),
-        ('French Fries', 'Crispy golden fries', 3.99, 'None'),
+        ('French Fries', 'Crispy lden fries', 3.99, 'None'),
         ('Bacon Burger', 'Beef patty with bacon and cheese', 11.99, 'Dairy, Gluten'),
         ('Veggie Burger', 'Plant-based patty with fresh vegetables', 9.99, 'Gluten');
 
@@ -227,4 +227,4 @@ BEGIN CATCH
         ROLLBACK TRANSACTION;
     THROW;
 END CATCH;
-GO
+
