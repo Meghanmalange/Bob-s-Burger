@@ -1,1 +1,0 @@
-# Contains Media for screen recording of the database and the console
